@@ -50,7 +50,7 @@ P.S. 最终我没有使用 ARKit，一方面是因为花的 3D 模型是在太�
 <img src="https://github.com/luyiming/FlowerSnap/blob/master/screenshots/4_share.png" width="300" />
 <img src="https://github.com/luyiming/FlowerSnap/blob/master/screenshots/4_share_result.png" width="300" />
 
-P.S. 如果在同一未知有多个分享结果，则时间更新的结果会覆盖较旧的结果。
+P.S. 如果在同一地点有多个分享结果，则较新的结果会覆盖较旧的结果。
 
 ### 地图与分享
 
