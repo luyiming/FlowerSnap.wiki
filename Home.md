@@ -45,12 +45,12 @@ P.S. 最终我没有使用 ARKit，一方面是因为花的 3D 模型是在太�
 
 #### 分享
 
-点击界面右上角的分享按钮，将会弹出分享结果弹窗，如果点击确定，则 APP 会将当前识别结果以及**用户所处的地理位置坐标**传到服务器上，进行保存。之后用户可以在地图界面查看。
+点击界面右上角的分享按钮，将会弹出分享结果弹窗，如果点击确定，则 APP 会将当前识别结果以及用户所处的地理位置坐标**传到服务器上**进行保存。之后用户可以在地图界面查看。
 
 <img src="https://github.com/luyiming/FlowerSnap/blob/master/screenshots/4_share.png" width="300" />
 <img src="https://github.com/luyiming/FlowerSnap/blob/master/screenshots/4_share_result.png" width="300" />
 
-P.S. 如果在同一地点有多个分享结果，则较新的结果会覆盖较旧的结果。
+P.S. 如果在**同一地点**有多个多个用户的分享结果，则时间上较新的结果会覆盖较旧的结果。
 
 ### 地图与分享
 
@@ -62,6 +62,14 @@ P.S. 如果在同一地点有多个分享结果，则较新的结果会覆盖较
 点击地图上的标价可以弹出详细结果，点击小按钮会弹出结果界面 `ResultViewController`，显示分享的识别结果：
 
 <img src="https://github.com/luyiming/FlowerSnap/blob/master/screenshots/5_map_detail.png" width="300" />
+
+#### 实现细节
+
+当用户点击分享按钮时，后台会通过 `dataTask` 发送 POST 请求，把识别结果发送到服务器上进行保存。
+
+当用户打开地图时，后台会发送 GET 请求，从服务器上取得当前范围内的所有分享结果，然后在地图上展示出来。
+
+当用户点击详情进一步查看识别结果时，后台会再次发送 GET 请求，从服务器上取得详细信息，并展示出来。
 
 ### 历史记录
 
